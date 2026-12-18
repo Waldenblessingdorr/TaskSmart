@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskSmart — Make time for what matters</title>
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="logo">✓</span> TaskSmart<span class="brand-dot">.</span></a>
+  <p class="side-label">WORKSPACE</p>
+  <nav aria-label="Task views">
+    <button class="nav active" data-filter="all">◫ <span>Overview</span></button>
+    <button class="nav" data-filter="open">◷ <span>Upcoming</span></button>
+    <button class="nav" data-filter="done">✓ <span>Completed</span></button>
+  </nav>
+  <div class="side-bottom">Your tasks, your pace.<br><span>Stored locally on this server.</span></div>
+</aside>
+<main>
+<header><div><p id="today" class="date"></p><h1>Make today count.</h1><p class="sub">Focus on what matters most, one task at a time.</p></div>
+<button class="primary" id="new-task">＋ New task</button></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="stats" aria-label="Progress overview">
+<article><p>Total tasks</p><strong id="total">0</strong><span>All your tasks</span></article>
+<article><p>To do</p><strong id="remaining">0</strong><span>Ready for action</span></article>
+<article><p>Completed</p><strong id="completed">0</strong><span>Making progress</span></article>
+<article class="progress-card"><p>Overall progress</p><strong id="percent">0%</strong><progress id="progress" value="0" max="100"></progress></article>
+</section>
+<section class="recommend">
+<div class="rec-main"><p class="eyebrow">✦ SMART RECOMMENDATION</p><h2 id="rec-title">What's your next move?</h2><p id="rec-reason">Add a task to get a personalized recommendation.</p><button class="light" id="rec-done" hidden>Mark complete</button></div>
+<div class="rec-side" id="feedback-box" hidden><p>Help TaskSmart learn your preferences.</p><p id="alt-title"></p><div class="feedback-actions"><button id="prefer-rec">Keep recommendation</button><button id="prefer-alt">Prefer alternative</button></div><small id="feedback-count"></small></div>
+</section>
+<section class="tasks">
+<div class="section-head"><h2 id="view-title">Your tasks</h2><input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks"></div>
+<div id="task-list"></div>
+</section>
+</main>
+<dialog id="task-dialog">
+<form id="task-form">
+<div class="dialog-head"><h2 id="form-title">New task</h2><button type="button" id="close-dialog" aria-label="Close">×</button></div>
+<label>Task name<input name="title" maxlength="160" required autofocus placeholder="What needs to be done?"></label>
+<label>Notes<textarea name="notes" maxlength="1000" rows="3" placeholder="Add details (optional)"></textarea></label>
+<div class="form-grid">
+<label>Priority<select name="priority"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></label>
+<label>Estimate (minutes)<input type="number" name="minutes" min="5" max="480" value="30" required></label>
+</div>
+<label>Due date<input type="date" name="due_date"></label>
+<p id="form-error" role="alert"></p>
+<div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Save task</button></div>
+</form>
+</dialog>
+</body>
+</html>
